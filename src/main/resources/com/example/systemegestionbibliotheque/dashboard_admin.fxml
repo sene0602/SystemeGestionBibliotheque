@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.systemegestionbibliotheque.DashboardAdminController"
+            prefWidth="900" prefHeight="600">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox styleClass="sidebar" spacing="0">
+            <VBox styleClass="sidebar-header" spacing="6">
+                <padding><Insets top="25" right="20" bottom="20" left="20"/></padding>
+                <Label text="Bibliotheque" styleClass="sidebar-titre"/>
+                <Label text="Municipale de Dakar" styleClass="sidebar-titre"
+                       style="-fx-font-size:12px;"/>
+                <Label fx:id="lblBienvenue" text="" styleClass="sidebar-user"/>
+            </VBox>
+            <Region styleClass="sidebar-separator" prefHeight="1"/>
+            <Label text="NAVIGATION"
+                   style="-fx-text-fill:rgba(255,255,255,0.35);-fx-font-size:10px;-fx-padding:16 20 8 20;"/>
+            <Button text="   Tableau de bord"
+                    styleClass="sidebar-btn,sidebar-btn-active"
+                    onAction="#ouvrirDashboard"/>
+            <Button text="   Gestion Livres"
+                    styleClass="sidebar-btn"
+                    onAction="#ouvrirLivres"/>
+            <Button text="   Adherents"
+                    styleClass="sidebar-btn"
+                    onAction="#ouvrirAdherents"/>
+            <Button text="   Emprunts"
+                    styleClass="sidebar-btn"
+                    onAction="#ouvrirEmprunts"/>
+            <Region styleClass="sidebar-separator" prefHeight="1"/>
+            <Label text="ADMINISTRATION"
+                   style="-fx-text-fill:rgba(255,255,255,0.35);-fx-font-size:10px;-fx-padding:16 20 8 20;"/>
+            <Button text="   Utilisateurs"
+                    styleClass="sidebar-btn"
+                    onAction="#ouvrirUtilisateurs"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Region styleClass="sidebar-separator" prefHeight="1"/>
+            <Button text="   Deconnexion"
+                    styleClass="sidebar-btn-deconnexion"
+                    onAction="#deconnexion"/>
+        </VBox>
+    </left>
+
+    <!-- CONTENU -->
+    <center>
+        <VBox styleClass="content-area" spacing="24">
+            <VBox styleClass="dashboard-header" spacing="4">
+                <Label text="Tableau de bord" styleClass="titre-page"/>
+                <Label text="Vue d'ensemble de la bibliotheque" styleClass="sous-titre"/>
+            </VBox>
+
+            <!-- Cartes statistiques -->
+            <HBox spacing="16">
+                <VBox styleClass="stat-card" spacing="8" alignment="CENTER"
+                      prefWidth="160" prefHeight="90">
+                    <Label fx:id="lblNbLivres" text="0" styleClass="stat-nombre"/>
+                    <Label text="LIVRES" styleClass="stat-libelle"/>
+                </VBox>
+                <VBox styleClass="stat-card" spacing="8" alignment="CENTER"
+                      prefWidth="160" prefHeight="90">
+                    <Label fx:id="lblNbAdherents" text="0" styleClass="stat-nombre"/>
+                    <Label text="ADHERENTS" styleClass="stat-libelle"/>
+                </VBox>
+                <VBox styleClass="stat-card" spacing="8" alignment="CENTER"
+                      prefWidth="160" prefHeight="90">
+                    <Label fx:id="lblNbEmprunts" text="0" styleClass="stat-nombre"/>
+                    <Label text="EMPRUNTS CE MOIS" styleClass="stat-libelle"/>
+                </VBox>
+                <VBox styleClass="stat-card" spacing="8" alignment="CENTER"
+                      prefWidth="160" prefHeight="90">
+                    <Label fx:id="lblNbRetards" text="0" styleClass="stat-nombre"
+                           style="-fx-text-fill:#C62828;"/>
+                    <Label text="RETARDS" styleClass="stat-libelle"/>
+                </VBox>
+            </HBox>
+
+            <!-- Accès rapides -->
+            <VBox spacing="12">
+                <Label text="Acces rapides" styleClass="form-titre"/>
+                <HBox spacing="12">
+                    <Button text="Ajouter un livre"
+                            styleClass="button,btn-gold"
+                            onAction="#ouvrirLivres"/>
+                    <Button text="Nouvel adherent"
+                            styleClass="button"
+                            onAction="#ouvrirAdherents"/>
+                    <Button text="Nouvel emprunt"
+                            styleClass="button"
+                            onAction="#ouvrirEmprunts"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

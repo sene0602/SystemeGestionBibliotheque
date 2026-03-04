@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.systemegestionbibliotheque.UtilisateurController">
+
+    <!-- ====== TITRE ====== -->
+    <top>
+        <VBox spacing="10" alignment="CENTER">
+            <padding>
+                <Insets top="20" bottom="20"/>
+            </padding>
+            <Label text="GESTION DES UTILISATEURS"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+        </VBox>
+    </top>
+
+    <!-- ====== TABLE ====== -->
+    <center>
+        <TableView fx:id="tableUtilisateurs">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="colNom" text="Nom" prefWidth="120"/>
+                <TableColumn fx:id="colPrenom" text="Prénom" prefWidth="120"/>
+                <TableColumn fx:id="colEmail" text="Email" prefWidth="150"/>
+                <TableColumn fx:id="colLogin" text="Login" prefWidth="120"/>
+                <TableColumn fx:id="colProfil" text="Profil" prefWidth="120"/>
+                <TableColumn fx:id="colActif" text="Actif" prefWidth="80"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <!-- ====== BOUTONS ====== -->
+    <bottom>
+        <VBox spacing="10" alignment="CENTER">
+            <padding>
+                <Insets top="15" bottom="20"/>
+            </padding>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Ajouter" onAction="#ajouterUtilisateur"/>
+                <Button text="Modifier" onAction="#modifierUtilisateur"/>
+                <Button text="Supprimer" onAction="#supprimerUtilisateur"/>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Activer / Désactiver" onAction="#changerEtat"/>
+                <Button text="Réinitialiser Mot de Passe" onAction="#resetPassword"/>
+            </HBox>
+
+            <Button text="Retour Dashboard" onAction="#retourDashboard"/>
+        </VBox>
+    </bottom>
+
+</BorderPane>

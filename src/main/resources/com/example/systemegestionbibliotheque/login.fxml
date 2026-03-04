@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<StackPane xmlns="http://javafx.com/javafx/19"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.systemegestionbibliotheque.HelloController"
+           styleClass="login-root"
+           prefWidth="600" prefHeight="500">
+
+   <!-- Carte centrale -->
+   <VBox styleClass="login-card"
+         spacing="18"
+         alignment="CENTER"
+         maxWidth="400" maxHeight="480">
+
+      <!-- Logo / Titre -->
+      <VBox spacing="4" alignment="CENTER">
+         <Label text="📚" style="-fx-font-size:40px;"/>
+         <Label text="Bibliothèque Municipale" styleClass="login-titre"/>
+         <Label text="Ville de Dakar" styleClass="login-sous-titre"/>
+      </VBox>
+
+      <!-- Séparateur doré -->
+      <HBox alignment="CENTER">
+         <Region prefWidth="60" prefHeight="2"
+                 style="-fx-background-color:#C8A84B;"/>
+      </HBox>
+
+      <!-- Champs -->
+      <VBox spacing="6">
+         <Label text="IDENTIFIANT" styleClass="login-label"/>
+         <TextField fx:id="txtLogin"
+                    promptText="Entrez votre login"
+                    styleClass="login-field"/>
+      </VBox>
+
+      <VBox spacing="6">
+         <Label text="MOT DE PASSE" styleClass="login-label"/>
+         <PasswordField fx:id="txtPassword"
+                        promptText="Entrez votre mot de passe"
+                        styleClass="login-field"/>
+      </VBox>
+
+      <!-- Message d'erreur -->
+      <Label fx:id="lblErreur"
+             styleClass="label-erreur"
+             visible="false"
+             managed="false"
+             text=""/>
+
+      <!-- Bouton connexion -->
+      <Button text="SE CONNECTER"
+              styleClass="login-btn"
+              onAction="#onHelloButtonClick"
+              defaultButton="true"/>
+
+      <!-- Pied de page -->
+      <Label text="Système de Gestion — © Projet exam 2026"
+             styleClass="login-ornament"/>
+   </VBox>
+
+</StackPane>

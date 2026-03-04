@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.systemegestionbibliotheque.FormulaireLivreController"
+      styleClass="form-card" spacing="16"
+      prefWidth="460" prefHeight="500" alignment="TOP_CENTER">
+    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+    <Label fx:id="lblTitre" text="Ajouter un livre" styleClass="form-titre"/>
+    <Region prefHeight="3" style="-fx-background-color:#C8A84B; -fx-pref-width:50;"/>
+
+    <GridPane hgap="12" vgap="14">
+        <Label text="ISBN" styleClass="form-label"
+               GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtIsbn" promptText="978-..."
+                   GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="260"/>
+
+        <Label text="Titre *" styleClass="form-label"
+               GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTitre" promptText="Titre du livre"
+                   GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="260"/>
+
+        <Label text="Auteur *" styleClass="form-label"
+               GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtAuteur" promptText="Nom de l'auteur"
+                   GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="260"/>
+
+        <Label text="Categorie" styleClass="form-label"
+               GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="comboCategorie" prefWidth="260"
+                  GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Annee" styleClass="form-label"
+               GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtAnnee" promptText="2024"
+                   GridPane.rowIndex="4" GridPane.columnIndex="1" prefWidth="260"/>
+
+        <Label text="Nb. Exemplaires *" styleClass="form-label"
+               GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtExemplaires" promptText="1"
+                   GridPane.rowIndex="5" GridPane.columnIndex="1" prefWidth="260"/>
+    </GridPane>
+
+    <Region VBox.vgrow="ALWAYS"/>
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Annuler" styleClass="btn-secondary" onAction="#annuler"/>
+        <Button text="Enregistrer" styleClass="button,btn-gold"
+                onAction="#enregistrer" defaultButton="true"/>
+    </HBox>
+</VBox>

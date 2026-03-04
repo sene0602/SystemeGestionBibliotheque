@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.systemegestionbibliotheque.LivreController"
+            styleClass="content-area" prefWidth="860" prefHeight="600">
+    <top>
+        <VBox spacing="12" style="-fx-padding:0 0 20 0;">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Gestion des Livres" styleClass="titre-page"/>
+                    <Label text="Catalogue et disponibilite des ouvrages" styleClass="sous-titre"/>
+                </VBox>
+                <Button text="Retour Dashboard" styleClass="btn-secondary" onAction="#retourDashboard"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="+ Ajouter" styleClass="button,btn-gold" onAction="#ajouterLivre"/>
+                <Button text="Modifier" styleClass="button" onAction="#modifierLivre"/>
+                <Button text="Supprimer" styleClass="button,btn-danger" onAction="#supprimerLivre"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="txtRecherche" promptText="Rechercher par titre, auteur, ISBN..."
+                           styleClass="search-bar" prefWidth="260"/>
+                <Button text="Rechercher" styleClass="button" onAction="#rechercherLivre"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tableLivres" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colIsbn" text="ISBN" prefWidth="120"/>
+                <TableColumn fx:id="colTitre" text="Titre" prefWidth="200"/>
+                <TableColumn fx:id="colAuteur" text="Auteur" prefWidth="150"/>
+                <TableColumn fx:id="colCategorie" text="Categorie" prefWidth="120"/>
+                <TableColumn fx:id="colExemplaires" text="Exemplaires" prefWidth="100"/>
+                <TableColumn fx:id="colDisponible" text="Disponibilite" prefWidth="110"/>
+            </columns>
+            <placeholder>
+                <Label text="Aucun livre enregistre." styleClass="sous-titre"/>
+            </placeholder>
+        </TableView>
+    </center>
+</BorderPane>

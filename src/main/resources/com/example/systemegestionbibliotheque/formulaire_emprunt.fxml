@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.systemegestionbibliotheque.FormulaireEmpruntController"
+      styleClass="form-card" spacing="16" prefWidth="420" prefHeight="360" alignment="TOP_CENTER">
+    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+    <Label text="Nouvel Emprunt" styleClass="form-titre"/>
+    <Region prefHeight="3" style="-fx-background-color:#C8A84B;-fx-pref-width:50;"/>
+    <GridPane hgap="12" vgap="14">
+        <Label text="Livre *" styleClass="form-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="comboLivre" prefWidth="240" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Disponibilite" styleClass="form-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <Label fx:id="lblDisponibilite" text="—" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Adherent *" styleClass="form-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="comboAdherent" prefWidth="240" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="Date retour" styleClass="form-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dateRetourPrevue" prefWidth="240" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+    <Region VBox.vgrow="ALWAYS"/>
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Annuler" styleClass="btn-secondary" onAction="#annuler"/>
+        <Button text="Enregistrer" styleClass="button,btn-gold" onAction="#enregistrer" defaultButton="true"/>
+    </HBox>
+</VBox>

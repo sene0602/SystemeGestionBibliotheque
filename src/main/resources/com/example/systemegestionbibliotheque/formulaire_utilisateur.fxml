@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.systemegestionbibliotheque.FormulaireUtilisateurController"
+      styleClass="form-card" spacing="16"
+      prefWidth="420" prefHeight="480" alignment="TOP_CENTER">
+    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+    <Label fx:id="lblTitre" text="Ajouter un utilisateur" styleClass="form-titre"/>
+    <Region prefHeight="4" style="-fx-background-color:#C8A84B; -fx-pref-width:50;"/>
+    <GridPane hgap="12" vgap="14">
+        <Label text="Nom *" styleClass="form-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNom" promptText="Nom de famille"
+                   GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="240"/>
+        <Label text="Prenom *" styleClass="form-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPrenom" promptText="Prenom"
+                   GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="240"/>
+        <Label text="Login *" styleClass="form-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtLogin" promptText="Identifiant de connexion"
+                   GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="240"/>
+        <Label text="Mot de passe" styleClass="form-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <PasswordField fx:id="txtMotDePasse" promptText="Mot de passe"
+                       GridPane.rowIndex="3" GridPane.columnIndex="1" prefWidth="240"/>
+        <Label text="Email" styleClass="form-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtEmail" promptText="adresse@email.com"
+                   GridPane.rowIndex="4" GridPane.columnIndex="1" prefWidth="240"/>
+        <Label text="Profil *" styleClass="form-label" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="comboProfil" prefWidth="240"
+                  GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+    </GridPane>
+    <Region VBox.vgrow="ALWAYS"/>
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Annuler" styleClass="btn-secondary" onAction="#annuler"/>
+        <Button text="Enregistrer" styleClass="button,btn-gold" onAction="#enregistrerUtilisateur" defaultButton="true"/>
+    </HBox>
+</VBox>

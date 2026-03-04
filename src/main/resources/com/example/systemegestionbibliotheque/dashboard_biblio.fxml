@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.systemegestionbibliotheque.DashboardBiblioController"
+            prefWidth="900" prefHeight="600">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox styleClass="sidebar" spacing="0">
+            <VBox styleClass="sidebar-header" spacing="6">
+                <padding><Insets top="25" right="20" bottom="20" left="20"/></padding>
+                <Label text="Bibliotheque" styleClass="sidebar-titre"/>
+                <Label text="Municipale de Dakar" styleClass="sidebar-titre"
+                       style="-fx-font-size:12px;"/>
+                <Label fx:id="lblBienvenue" text="" styleClass="sidebar-user"/>
+                <Label text="Bibliothecaire"
+                       style="-fx-text-fill:#C8A84B;-fx-font-size:10px;
+                              -fx-background-color:rgba(200,168,75,0.2);
+                              -fx-padding:2 8;-fx-background-radius:4;"/>
+            </VBox>
+            <Region styleClass="sidebar-separator" prefHeight="1"/>
+            <Label text="NAVIGATION"
+                   style="-fx-text-fill:rgba(255,255,255,0.35);
+                          -fx-font-size:10px;-fx-padding:16 20 8 20;"/>
+            <Button text="   Tableau de bord"
+                    styleClass="sidebar-btn,sidebar-btn-active"
+                    onAction="#ouvrirDashboard"/>
+            <Button text="   Consultation Livres"
+                    styleClass="sidebar-btn"
+                    onAction="#ouvrirLivres"/>
+            <Button text="   Adherents"
+                    styleClass="sidebar-btn"
+                    onAction="#ouvrirAdherents"/>
+            <Button text="   Emprunts"
+                    styleClass="sidebar-btn"
+                    onAction="#ouvrirEmprunts"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Region styleClass="sidebar-separator" prefHeight="1"/>
+            <Button text="   Deconnexion"
+                    styleClass="sidebar-btn-deconnexion"
+                    onAction="#deconnexion"/>
+        </VBox>
+    </left>
+
+    <!-- CONTENU -->
+    <center>
+        <VBox styleClass="content-area" spacing="24">
+            <VBox styleClass="dashboard-header" spacing="4">
+                <Label text="Tableau de bord" styleClass="titre-page"/>
+                <Label text="Espace Bibliothecaire" styleClass="sous-titre"/>
+            </VBox>
+
+            <!-- Stats simplifiées (pas de gestion utilisateurs) -->
+            <HBox spacing="16">
+                <VBox styleClass="stat-card" spacing="8" alignment="CENTER"
+                      prefWidth="200" prefHeight="100">
+                    <Label fx:id="lblNbEmprunts" text="0" styleClass="stat-nombre"/>
+                    <Label text="EMPRUNTS CE MOIS" styleClass="stat-libelle"/>
+                </VBox>
+                <VBox styleClass="stat-card" spacing="8" alignment="CENTER"
+                      prefWidth="200" prefHeight="100">
+                    <Label fx:id="lblNbRetards" text="0" styleClass="stat-nombre"
+                           style="-fx-text-fill:#C62828;"/>
+                    <Label text="RETARDS" styleClass="stat-libelle"/>
+                </VBox>
+            </HBox>
+
+            <!-- Accès rapides (limités au rôle bibliothécaire) -->
+            <VBox spacing="12">
+                <Label text="Acces rapides" styleClass="form-titre"/>
+                <HBox spacing="12">
+                    <Button text="Nouvel emprunt"
+                            styleClass="button,btn-gold"
+                            onAction="#ouvrirEmprunts"/>
+                    <Button text="Gerer les adherents"
+                            styleClass="button"
+                            onAction="#ouvrirAdherents"/>
+                    <Button text="Consulter les livres"
+                            styleClass="button,btn-secondary"
+                            onAction="#ouvrirLivres"/>
+                </HBox>
+            </VBox>
+
+            <!-- Note rôle -->
+            <Label text="Note : En tant que bibliothecaire, vous n'avez pas acces a la gestion des utilisateurs."
+                   style="-fx-text-fill:#6B6B6B;-fx-font-style:italic;-fx-font-size:12px;
+                          -fx-wrap-text:true;-fx-padding:10 15;
+                          -fx-background-color:#F8F6F0;-fx-background-radius:6;"/>
+        </VBox>
+    </center>
+</BorderPane>

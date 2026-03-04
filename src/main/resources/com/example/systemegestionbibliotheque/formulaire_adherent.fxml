@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.systemegestionbibliotheque.FormulaireAdherentController"
+      styleClass="form-card" spacing="16" prefWidth="420" prefHeight="460" alignment="TOP_CENTER">
+    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+    <Label fx:id="lblTitre" text="Inscrire un adherent" styleClass="form-titre"/>
+    <Region prefHeight="3" style="-fx-background-color:#C8A84B;-fx-pref-width:50;"/>
+    <GridPane hgap="12" vgap="14">
+        <Label text="Matricule" styleClass="form-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtMatricule" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="240"/>
+        <Label text="Nom *" styleClass="form-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNom" promptText="Nom de famille" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="240"/>
+        <Label text="Prenom *" styleClass="form-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPrenom" promptText="Prenom" GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="240"/>
+        <Label text="Email" styleClass="form-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtEmail" promptText="email@exemple.com" GridPane.rowIndex="3" GridPane.columnIndex="1" prefWidth="240"/>
+        <Label text="Telephone" styleClass="form-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTelephone" promptText="+221 77 000 00 00" GridPane.rowIndex="4" GridPane.columnIndex="1" prefWidth="240"/>
+        <Label text="Adresse" styleClass="form-label" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtAdresse" promptText="Adresse complete" GridPane.rowIndex="5" GridPane.columnIndex="1" prefWidth="240"/>
+    </GridPane>
+    <Region VBox.vgrow="ALWAYS"/>
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Annuler" styleClass="btn-secondary" onAction="#annuler"/>
+        <Button text="Enregistrer" styleClass="button,btn-gold" onAction="#enregistrer" defaultButton="true"/>
+    </HBox>
+</VBox>

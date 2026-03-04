@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.systemegestionbibliotheque.EmpruntController"
+            styleClass="content-area" prefWidth="900" prefHeight="600">
+    <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+    <top>
+        <VBox spacing="14">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="3" HBox.hgrow="ALWAYS">
+                    <Label text="Gestion des Emprunts" styleClass="titre-page"/>
+                    <HBox spacing="20">
+                        <Label fx:id="lblEnCours" text="En cours : 0" styleClass="sous-titre"/>
+                        <Label fx:id="lblRetards" text="Retards : 0" styleClass="sous-titre" style="-fx-text-fill:#C62828;"/>
+                    </HBox>
+                </VBox>
+                <Button text="Retour Dashboard" styleClass="btn-secondary" onAction="#retourDashboard"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="+ Nouvel emprunt" styleClass="button,btn-gold" onAction="#nouvelEmprunt"/>
+                <Button text="Enregistrer retour" styleClass="button" onAction="#enregistrerRetour"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Tous" styleClass="button,btn-secondary" onAction="#filtrerTous"/>
+                <Button text="En cours" styleClass="button,btn-secondary" onAction="#filtrerEnCours"/>
+                <Button text="Retards" styleClass="button,btn-danger" onAction="#filtrerRetards"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tableEmprunts">
+            <columns>
+                <TableColumn fx:id="colLivre" text="Livre" prefWidth="200"/>
+                <TableColumn fx:id="colAdherent" text="Adherent" prefWidth="170"/>
+                <TableColumn fx:id="colDateEmprunt" text="Date Emprunt" prefWidth="120"/>
+                <TableColumn fx:id="colDateRetourPrevue" text="Retour Prevu" prefWidth="120"/>
+                <TableColumn fx:id="colStatut" text="Statut" prefWidth="110"/>
+                <TableColumn fx:id="colPenalite" text="Penalite" prefWidth="100"/>
+            </columns>
+            <placeholder><Label text="Aucun emprunt." styleClass="sous-titre"/></placeholder>
+        </TableView>
+    </center>
+</BorderPane>
